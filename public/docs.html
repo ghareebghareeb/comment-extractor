@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Comment Extractor</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .docs-container {
+            max-width: 1000px;
+        }
+        
+        .docs-nav {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .docs-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .docs-nav a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .platform-section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .platform-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .platform-section.youtube h2 {
+            color: #ff0000;
+        }
+        
+        .platform-section.facebook h2 {
+            color: #1877f2;
+        }
+        
+        .platform-section.instagram h2 {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .platform-section.tiktok h2 {
+            color: #000000;
+        }
+        
+        .step {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .step h3 {
+            display: inline-block;
+            color: #333;
+            margin: 0;
+        }
+        
+        .step-content {
+            margin-top: 15px;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .step-content ul, .step-content ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .step-content li {
+            margin-bottom: 8px;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .warning-box strong {
+            color: #856404;
+        }
+        
+        .info-box {
+            background: #d1ecf1;
+            border: 2px solid #0c5460;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .info-box strong {
+            color: #0c5460;
+        }
+        
+        .external-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .external-link:hover {
+            text-decoration: underline;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container docs-container">
+        <header>
+            <h1>📚 Documentation</h1>
+            <p class="subtitle">How to Get API Keys and Access Tokens</p>
+            <div class="docs-nav">
+                <a href="/">← Back to Home</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- YouTube Section -->
+            <div id="youtube" class="platform-section youtube">
+                <h2>📺 YouTube API Key</h2>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>Create a Google Cloud Project</h3>
+                    <div class="step-content">
+                        <p>Go to <a href="https://console.cloud.google.com/" target="_blank" class="external-link">Google Cloud Console</a> and sign in with your Google account.</p>
+                        <ol>
+                            <li>Click on the project dropdown at the top</li>
+                            <li>Click "New Project"</li>
+                            <li>Enter a project name (e.g., "Comment Extractor")</li>
+                            <li>Click "Create"</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>Enable YouTube Data API v3</h3>
+                    <div class="step-content">
+                        <ol>
+                            <li>In the Google Cloud Console, go to "APIs & Services" > "Library"</li>
+                            <li>Search for "YouTube Data API v3"</li>
+                            <li>Click on it and press "Enable"</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>Create API Credentials</h3>
+                    <div class="step-content">
+                        <ol>
+                            <li>Go to "APIs & Services" > "Credentials"</li>
+                            <li>Click "Create Credentials" > "API Key"</li>
+                            <li>Copy your API key (it will look like: <code>AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</code>)</li>
+                        </ol>
+                        <div class="warning-box">
+                            <strong>⚠️ Important:</strong> For production use, restrict your API key to only allow YouTube Data API v3 to prevent unauthorized usage.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <h3>Use Your API Key</h3>
+                    <div class="step-content">
+                        <p>Paste your YouTube API key in the app when extracting comments from YouTube videos.</p>
+                        <div class="info-box">
+                            <strong>💡 Free Tier:</strong> YouTube Data API v3 provides 10,000 units per day for free. Each comment extraction uses approximately 1-2 units.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Facebook Section -->
+            <div id="facebook" class="platform-section facebook">
+                <h2>👥 Facebook Access Token</h2>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>Create a Facebook App</h3>
+                    <div class="step-content">
+                        <ol>
+                            <li>Go to <a href="https://developers.facebook.com/" target="_blank" class="external-link">Facebook Developers</a></li>
+                            <li>Click "My Apps" > "Create App"</li>
+                            <li>Select "Business" as the app type</li>
+                            <li>Fill in your app details and create the app</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>Add Facebook Login Product</h3>
+                    <div class="step-content">
+                        <ol>
+                            <li>In your app dashboard, go to "Add Product"</li>
+                            <li>Find "Facebook Login" and click "Set Up"</li>
+                            <li>Select "Web" as the platform</li>
+                            <li>Add your site URL (e.g., <code>http://localhost:3000</code> for local development)</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>Get Access Token</h3>
+                    <div class="step-content">
+                        <p>There are two ways to get an access token:</p>
+                        <h4>Method 1: Graph API Explorer (Quick Test)</h4>
+                        <ol>
+                            <li>Go to <a href="https://developers.facebook.com/tools/explorer/" target="_blank" class="external-link">Graph API Explorer</a></li>
+                            <li>Select your app from the dropdown</li>
+                            <li>Click "Generate Access Token"</li>
+                            <li>Grant necessary permissions: <code>pages_read_engagement</code>, <code>public_profile</code></li>
+                            <li>Copy the generated token</li>
+                        </ol>
+                        <h4>Method 2: Long-lived Token (Recommended)</h4>
+                        <ol>
+                            <li>Get a short-lived token using Graph API Explorer</li>
+                            <li>Exchange it for a long-lived token using:</li>
+                        </ol>
+                        <div class="code-block">
+GET https://graph.facebook.com/v18.0/oauth/access_token?
+  grant_type=fb_exchange_token&amp;
+  client_id={app-id}&amp;
+  client_secret={app-secret}&amp;
+  fb_exchange_token={short-lived-token}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Important:</strong> Access tokens expire. Short-lived tokens last 1-2 hours, while long-lived tokens can last up to 60 days. For production, implement token refresh logic.
+                </div>
+            </div>
+
+            <!-- Instagram Section -->
+            <div id="instagram" class="platform-section instagram">
+                <h2>📷 Instagram Access Token</h2>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>Prerequisites</h3>
+                    <div class="step-content">
+                        <ul>
+                            <li>You need a Facebook Business account</li>
+                            <li>Your Instagram account must be a Business or Creator account</li>
+                            <li>Your Instagram account must be connected to a Facebook Page</li>
+                        </ul>
+                        <div class="info-box">
+                            <strong>💡 Note:</strong> Personal Instagram accounts cannot use the Graph API. Convert to Business/Creator account in Instagram settings.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>Create Facebook App</h3>
+                    <div class="step-content">
+                        <ol>
+                            <li>Go to <a href="https://developers.facebook.com/" target="_blank" class="external-link">Facebook Developers</a></li>
+                            <li>Create a new app or use an existing one</li>
+                            <li>Add "Instagram Basic Display" or "Instagram Graph API" product</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>Get Instagram Business Account ID</h3>
+                    <div class="step-content">
+                        <ol>
+                            <li>In your Facebook app, go to "Instagram" > "Basic Display"</li>
+                            <li>Add your Instagram account</li>
+                            <li>Get your Instagram Business Account ID from the dashboard</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <h3>Generate Access Token</h3>
+                    <div class="step-content">
+                        <ol>
+                            <li>Go to <a href="https://developers.facebook.com/tools/explorer/" target="_blank" class="external-link">Graph API Explorer</a></li>
+                            <li>Select your app</li>
+                            <li>Add permissions: <code>instagram_basic</code>, <code>pages_read_engagement</code></li>
+                            <li>Generate access token</li>
+                            <li>Use this token to access your Instagram content</li>
+                        </ol>
+                        <div class="code-block">
+GET https://graph.instagram.com/v18.0/{user-id}/media?
+  access_token={access-token}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TikTok Section -->
+            <div class="platform-section tiktok">
+                <h2>🎵 TikTok</h2>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>Current Limitations</h3>
+                    <div class="step-content">
+                        <p>TikTok does not currently provide a public API for accessing comments on videos. The platform has strict policies regarding data access.</p>
+                        <div class="warning-box">
+                            <strong>⚠️ Important:</strong> Comment extraction for TikTok is not currently supported through official APIs. Alternative methods may violate TikTok's Terms of Service.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>Future Options</h3>
+                    <div class="step-content">
+                        <p>Keep an eye on:</p>
+                        <ul>
+                            <li><a href="https://developers.tiktok.com/" target="_blank" class="external-link">TikTok for Developers</a> - Official developer portal</li>
+                            <li>TikTok Research API (for academic/research purposes)</li>
+                            <li>Third-party services (use with caution and verify compliance)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Recommendation:</strong> For now, focus on YouTube, Facebook, and Instagram which have well-documented APIs and better support for comment extraction.
+                </div>
+            </div>
+
+            <!-- General Tips -->
+            <div class="platform-section" style="border-left-color: #11998e;">
+                <h2>💡 General Tips & Best Practices</h2>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>Security</h3>
+                    <div class="step-content">
+                        <ul>
+                            <li>Never share your API keys or access tokens publicly</li>
+                            <li>Use environment variables to store sensitive credentials</li>
+                            <li>Restrict API keys to specific domains/IPs when possible</li>
+                            <li>Rotate tokens regularly</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>Rate Limits</h3>
+                    <div class="step-content">
+                        <ul>
+                            <li><strong>YouTube:</strong> 10,000 units/day (free tier)</li>
+                            <li><strong>Facebook:</strong> Varies by app, typically 200 calls/hour per user</li>
+                            <li><strong>Instagram:</strong> 200 calls/hour per user</li>
+                        </ul>
+                        <p>Implement rate limiting and error handling in your application.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>Troubleshooting</h3>
+                    <div class="step-content">
+                        <ul>
+                            <li><strong>Invalid API Key:</strong> Verify the key is correct and the API is enabled</li>
+                            <li><strong>Token Expired:</strong> Generate a new access token</li>
+                            <li><strong>Permission Denied:</strong> Check that you have the required permissions/scopes</li>
+                            <li><strong>Rate Limit Exceeded:</strong> Wait before making more requests</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Need more help? Check the official documentation for each platform or contact support.</p>
+        </footer>
+    </div>
+
+    <a href="#" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">↑</a>
+</body>
+</html>
+

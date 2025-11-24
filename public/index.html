@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment Extractor - Social Media Comment Export Tool</title>
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 20px;">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <img src="/logo.png" alt="Comment Extractor Logo" style="height: 50px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));">
+                    <div>
+                        <h1 style="margin: 0;">Comment Extractor</h1>
+                        <p class="subtitle" style="margin: 0;">Extract comments from Facebook, YouTube, Instagram, and TikTok</p>
+                    </div>
+                </div>
+                <a href="/landing.html" style="color: white; text-decoration: none; padding: 10px 20px; background: rgba(255, 255, 255, 0.2); border-radius: 8px; transition: all 0.3s ease; white-space: nowrap;">← Back to Home</a>
+            </div>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="form-group">
+                    <label for="urlInput">Social Media Post/Video URL</label>
+                    <input 
+                        type="url" 
+                        id="urlInput" 
+                        placeholder="Paste link from YouTube, Facebook, Instagram, or TikTok..."
+                        autocomplete="off"
+                    >
+                    <div class="platform-indicator" id="platformIndicator"></div>
+                </div>
+
+                <div class="api-keys-section" id="apiKeysSection">
+                    <div class="form-group" id="youtubeApiGroup" style="display: none;">
+                        <label for="youtubeApiKey">YouTube API Key <span class="info">(Required - <a href="/docs.html#youtube" target="_blank">How to get one</a>)</span></label>
+                        <input 
+                            type="text" 
+                            id="youtubeApiKey" 
+                            placeholder="Enter YouTube API Key..."
+                        >
+                    </div>
+
+                    <div class="form-group" id="facebookTokenGroup" style="display: none;">
+                        <label for="facebookToken">Facebook Access Token <span class="info">(Required - <a href="/docs.html#facebook" target="_blank">How to get one</a>)</span></label>
+                        <input 
+                            type="text" 
+                            id="facebookToken" 
+                            placeholder="Enter Facebook Access Token..."
+                        >
+                    </div>
+
+                    <div class="form-group" id="instagramTokenGroup" style="display: none;">
+                        <label for="instagramToken">Instagram Access Token <span class="info">(Required - <a href="/docs.html#instagram" target="_blank">How to get one</a>)</span></label>
+                        <input 
+                            type="text" 
+                            id="instagramToken" 
+                            placeholder="Enter Instagram Access Token..."
+                        >
+                    </div>
+                </div>
+
+                <button id="extractBtn" class="btn btn-primary" disabled>
+                    <span class="btn-text">Extract Comments</span>
+                    <span class="btn-loader" style="display: none;">⏳</span>
+                </button>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2>Extracted Comments</h2>
+                    <div class="results-info">
+                        <span id="commentCount">0</span> comments found
+                    </div>
+                </div>
+
+                <div class="export-buttons">
+                    <button id="exportExcelBtn" class="btn btn-success">
+                        📊 Download Excel (.xlsx)
+                    </button>
+                    <button id="exportCsvBtn" class="btn btn-success">
+                        📄 Download CSV
+                    </button>
+                </div>
+
+                <div class="comments-preview" id="commentsPreview">
+                    <!-- Comments will be displayed here -->
+                </div>
+            </div>
+
+            <div class="error-message" id="errorMessage" style="display: none;"></div>
+        </main>
+
+        <footer>
+            <p>💡 <strong>Note:</strong> Some platforms require API keys or access tokens. <a href="/docs.html" style="color: #667eea; text-decoration: none; font-weight: 600;">📚 View Documentation</a> for detailed setup instructions.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
